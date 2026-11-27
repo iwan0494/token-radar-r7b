@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Ledger — a token radar of every protocol that records no token</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="mast">
+  <div class="brand">
+    <div class="mark">L&nbsp;L</div>
+    <div>
+      <h1>Launch Ledger</h1>
+      <p class="sub">a token radar of every protocol that records no token, priced for the farmer who has to pay for the ticket</p>
+    </div>
+  </div>
+  <div class="mast-right">
+    <span>snapshot <b id="asof">—</b></span>
+    <span><b id="total">—</b> protocols accounted</span>
+  </div>
+</header>
+<section id="proof" aria-label="validation"></section>
+<p class="account" id="account"></p>
+<nav class="rail">
+  <div class="rail-tabs" id="tabs">
+    <a href="#/" data-nav="board">Board</a>
+    <a href="#/t/Worth" data-nav="Worth">Worth</a>
+    <a href="#/t/Marginal" data-nav="Marginal">Marginal</a>
+    <a href="#/t/Skip" data-nav="Skip">Skip</a>
+    <a href="#/t/Watchlist" data-nav="Watchlist">Watchlist</a>
+  </div>
+  <div class="rail-tools">
+    <input id="q" type="search" placeholder="filter name, category or chain" aria-label="filter">
+    <span class="rail-count" id="count"></span>
+  </div>
+</nav>
+<main id="view"></main>
+<section class="methods" aria-label="how this ledger is built">
+  <h2>How this ledger is built</h2>
+  <p><b>Price.</b> Every protocol that already trades is one comparable: its market cap against its TVL.
+  A straight line in log space, fitted on the comparables at or above the $50M floor and blended 9:1 with the
+  median market-cap-per-TVL-dollar, prices every protocol that has no token yet. Small stated terms move the
+  price for 7-day growth, for how long the protocol has run without a token, and for its category and chain.
+  The band around each price is 0.7× to 1.5×. The three cards above carry the measured test rates — leave-one-out,
+  blind holdout, and walk-forward — each with its sample size and method, computed from the same sealed snapshot
+  by the same program that wrote this page.</p>
+  <p><b>Till.</b> A farmer's ledger, not a fantasy. One qualifying deposit of $10,000. The airdrop pool is 12%
+  of the launch value at the low end of the band, split among the 500 most active farmers, so one farmer's gross
+  is 0.024% of the low-band value. Costs are gas $35, forgone yield $125, exit $15 and 8.0 hours at $20 — $335
+  in all, printed on every row's detail view next to the gross. Net is gross less costs; the break-even is the
+  launch odds the row needs to pay for itself. A row is Worth when the launch pays for its hours and the odds
+  clear the break-even by 20%.</p>
+  <p><b>What this does not claim.</b> The implied value is the entry's own claim about what a token would be
+  worth if the protocol's record stayed as it is; it does not predict whether or when a token is issued, and
+  <p><b>Odds.</b> Each row carries launch odds between 8% and 25%, built from how long the protocol has
+  run without a token, its 7-day growth, and its category — never from its size alone. The odds are always
+  printed beside the break-even they must clear, so the reader sees the decision, not just a number: a row
+  with 14% odds against a 2% break-even is a different proposition from the same 14% against 13%.</p>
+  <p><b>How to read it.</b> The board is ordered by launch value, highest first — click a column
+  head (launch value, odds, needed, net, $/hour) to sort it, again to reverse, a third time to return
+  to launch-value order. The Worth tab is the same
+  rows filtered to the ones that pay, with their median odds, total implied value and median net cash. Open
+  any row for its detail view: the till on the left, the model's arithmetic on the right — the fitted line,
+  the blend, and each term's multiplier — and the nine farm steps below, each with its cost and its hours.
+  The accounting line under the proof cards reconciles the whole snapshot: every protocol is counted once,
+  with a token or without one.</p>
+</section>
+<footer class="foot">
+  <span id="foot-model"></span>
+  <span class="foot-seal">ledger closes at the sealed snapshot · no network · every figure computed from it</span>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
